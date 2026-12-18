@@ -1,48 +1,46 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root,
 [data-theme="light"] {
   --page-bg: #f1f5f9;
-  --glow-1: rgba(56, 189, 248, 0.14);
-  --glow-2: rgba(168, 85, 247, 0.12);
-  --glow-3: rgba(16, 185, 129, 0.1);
+  --orb-1: rgba(56, 189, 248, 0.2);
+  --orb-2: rgba(168, 85, 247, 0.16);
   --text-main: #0f172a;
   --text-sub: #475569;
   --text-muted: #64748b;
   --border: rgba(15, 23, 42, 0.1);
   --card-bg: rgba(255, 255, 255, 0.88);
-  --card-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
-  --card-shadow-hover: 0 18px 40px rgba(79, 70, 229, 0.15);
-  --input-bg: rgba(255, 255, 255, 0.9);
+  --card-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --card-shadow-hover: 0 22px 46px rgba(79, 70, 229, 0.16);
+  --input-bg: rgba(255, 255, 255, 0.92);
   --input-focus: #ffffff;
-  --phone-bg: rgba(59, 130, 246, 0.1);
+  --phone-bg: rgba(37, 99, 235, 0.1);
   --phone-color: #2563eb;
-  --gender-bg: rgba(139, 92, 246, 0.12);
+  --gender-bg: rgba(124, 58, 237, 0.11);
   --gender-color: #7c3aed;
   --avatar-bg: #e2e8f0;
-  --title-grad: linear-gradient(90deg, #2563eb, #7c3aed, #059669);
+  --title-grad: linear-gradient(90deg, #2563eb, #7c3aed, #059669, #2563eb);
 }
 
 [data-theme="dark"] {
   --page-bg: #070b14;
-  --glow-1: rgba(56, 189, 248, 0.16);
-  --glow-2: rgba(168, 85, 247, 0.18);
-  --glow-3: rgba(16, 185, 129, 0.12);
+  --orb-1: rgba(56, 189, 248, 0.22);
+  --orb-2: rgba(168, 85, 247, 0.22);
   --text-main: #f1f5f9;
   --text-sub: #cbd5e1;
   --text-muted: #94a3b8;
   --border: rgba(148, 163, 184, 0.18);
-  --card-bg: rgba(15, 23, 42, 0.72);
-  --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
-  --card-shadow-hover: 0 20px 44px rgba(56, 189, 248, 0.18);
-  --input-bg: rgba(15, 23, 42, 0.72);
-  --input-focus: rgba(15, 23, 42, 0.94);
-  --phone-bg: rgba(56, 189, 248, 0.12);
+  --card-bg: rgba(15, 23, 42, 0.74);
+  --card-shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
+  --card-shadow-hover: 0 24px 48px rgba(56, 189, 248, 0.2);
+  --input-bg: rgba(15, 23, 42, 0.74);
+  --input-focus: rgba(15, 23, 42, 0.96);
+  --phone-bg: rgba(56, 189, 248, 0.13);
   --phone-color: #38bdf8;
-  --gender-bg: rgba(168, 85, 247, 0.14);
+  --gender-bg: rgba(168, 85, 247, 0.15);
   --gender-color: #d8b4fe;
   --avatar-bg: #1e293b;
-  --title-grad: linear-gradient(90deg, #38bdf8, #a855f7, #34d399);
+  --title-grad: linear-gradient(90deg, #38bdf8, #a855f7, #34d399, #38bdf8);
 }
 
 * {
@@ -54,45 +52,101 @@
 
 body {
   min-height: 100vh;
-  padding: 40px 24px 64px;
+  padding: 40px 24px 72px;
   color: var(--text-main);
-  background:
-    radial-gradient(circle at 12% 18%, var(--glow-1), transparent 40%),
-    radial-gradient(circle at 88% 12%, var(--glow-2), transparent 42%),
-    radial-gradient(circle at 50% 90%, var(--glow-3), transparent 45%),
-    var(--page-bg);
+  background-color: var(--page-bg);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(95px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  width: 420px;
+  height: 420px;
+  top: -110px;
+  left: -100px;
+  background: var(--orb-1);
+  animation: adminOrbA 15s ease-in-out infinite alternate;
+}
+
+body::after {
+  width: 460px;
+  height: 460px;
+  bottom: -140px;
+  right: -120px;
+  background: var(--orb-2);
+  animation: adminOrbB 17s ease-in-out infinite alternate;
+}
+
+@keyframes adminOrbA {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(45px, 35px) scale(1.1); }
+}
+
+@keyframes adminOrbB {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-45px, -35px) scale(1.12); }
+}
+
+@keyframes gradFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 body > h1 {
   max-width: 1280px;
-  margin: 0 auto 24px;
-  font-size: clamp(1.6rem, 3vw, 2.35rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  margin: 0 auto 26px;
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
   background: var(--title-grad);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  padding-bottom: 14px;
-  padding-right: 110px;
+  padding-bottom: 16px;
+  padding-right: 120px;
   border-bottom: 1px solid var(--border);
+  animation: gradFlow 6s linear infinite, fadeDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .inp_search {
   display: block;
   width: 100%;
-  max-width: 480px;
-  margin: 0 auto 34px;
-  padding: 13px 18px;
-  border-radius: 14px;
+  max-width: 500px;
+  min-height: 48px;
+  margin: 0 auto 36px;
+  padding: 13px 20px;
+  border-radius: 15px;
   font-size: 0.96rem;
   color: var(--text-main);
   background: var(--input-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1.5px solid var(--border);
   box-shadow: var(--card-shadow);
   outline: none;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, transform 0.2s ease;
+  animation: fadeDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, transform 0.22s ease;
 }
 
 .inp_search::placeholder {
@@ -102,10 +156,10 @@ body > h1 {
 .inp_search:focus {
   background: var(--input-focus);
   border-color: #38bdf8;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow:
     var(--card-shadow),
-    0 0 0 4px rgba(56, 189, 248, 0.2);
+    0 0 0 4px rgba(56, 189, 248, 0.22);
 }
 
 .container {
@@ -116,60 +170,56 @@ body > h1 {
   gap: 24px;
 }
 
-@keyframes userCardEnter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Foydalanuvchi kartochkalari */
 .container > div {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 26px 20px 22px;
-  border-radius: 22px;
+  padding: 28px 20px 24px;
+  border-radius: 24px;
   background: var(--card-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   box-shadow: var(--card-shadow);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-  animation: userCardEnter 0.4s ease both;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
 }
 
-.container > div:hover {
-  transform: translateY(-6px);
-  border-color: rgba(56, 189, 248, 0.5);
-  box-shadow: var(--card-shadow-hover);
+@media (hover: hover) and (pointer: fine) {
+  .container > div:hover {
+    transform: translateY(-8px) scale(1.015);
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .container > div:hover .all_img {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 0 32px rgba(56, 189, 248, 0.55);
+  }
+
+  .container > div:hover .all_phone {
+    transform: scale(1.05);
+  }
 }
 
 .container > div > a {
   display: inline-block;
   border-radius: 50%;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 2;
 }
 
 .all_img {
-  width: 96px;
-  height: 96px;
+  width: 98px;
+  height: 98px;
   object-fit: cover;
   border-radius: 50%;
   border: 3px solid #38bdf8;
   background: var(--avatar-bg);
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-}
-
-.container > div:hover .all_img {
-  transform: scale(1.08);
-  box-shadow: 0 0 28px rgba(56, 189, 248, 0.48);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.3);
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
 
 .all_body {
@@ -177,11 +227,13 @@ body > h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  position: relative;
+  z-index: 2;
 }
 
 .all_title {
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   font-weight: 700;
   color: var(--text-main);
   margin: 0;
@@ -193,12 +245,13 @@ body > h1 {
 
 .all_phone {
   display: inline-block;
-  padding: 5px 12px;
+  padding: 5px 13px;
   border-radius: 999px;
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--phone-color);
   background: var(--phone-bg);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .all_email {
@@ -209,7 +262,7 @@ body > h1 {
 
 .all_gander {
   margin-top: 4px;
-  padding: 4px 12px;
+  padding: 4px 13px;
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
@@ -218,13 +271,27 @@ body > h1 {
   background: var(--gender-bg);
 }
 
+/* Tablet (641px - 1024px) */
+@media (max-width: 1024px) {
+  body {
+    padding: 32px 20px 64px;
+  }
+
+  .container {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Mobile (<= 640px) */
 @media (max-width: 640px) {
   body {
-    padding: 24px 14px 48px;
+    padding: 24px 14px 56px;
   }
 
   body > h1 {
-    padding-right: 60px;
+    padding-right: 64px;
+    margin-bottom: 20px;
   }
 
   .inp_search {
@@ -233,6 +300,52 @@ body > h1 {
   }
 
   .container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .container > div {
+    padding: 20px 12px 18px;
+    border-radius: 18px;
+  }
+
+  .all_img {
+    width: 78px;
+    height: 78px;
+  }
+
+  .all_title {
+    font-size: 1.02rem;
+  }
+
+  .all_phone {
+    font-size: 0.76rem;
+    padding: 4px 10px;
+  }
+
+  .all_email {
+    font-size: 0.76rem;
+  }
+}
+
+/* Small Mobile (<= 410px) */
+@media (max-width: 410px) {
+  .container {
+    grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .all_img {
+    width: 92px;
+    height: 92px;
+  }
+
+  .all_title {
+    font-size: 1.15rem;
+  }
+
+  .all_phone,
+  .all_email {
+    font-size: 0.84rem;
   }
 }
